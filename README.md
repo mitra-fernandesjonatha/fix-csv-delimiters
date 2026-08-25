@@ -1,57 +1,55 @@
 # Fix CSV Delimiters
 
-Este é um script simples em Python para corrigir arquivos CSV onde campos de texto livre (como observações médicas) contêm acidentalmente o mesmo caractere usado como delimitador (ex: `;`), o que acaba quebrando o schema das colunas durante a leitura em ferramentas de análise de dados.
+Um script em Python projetado para resolver um problema recorrente em pipelines de dados: arquivos CSV cujos campos de texto livre (como prescrições e observações médicas) contêm o mesmo caractere delimitador (ex: `;`), quebrando o *schema* e desalinhandos as colunas durante a leitura em ferramentas como Pandas, Spark, SQL ou Excel.
 
-O script isola as colunas estruturadas, identifica o bloco de texto problemático e o envolve com aspas duplas (`""`), permitindo que bibliotecas como Pandas, Spark ou até o Excel leiam o arquivo sem criar colunas extras.
+O script identifica o número de colunas esperadas por linha, isola os campos estruturados de início e fim, junta o texto problemático do meio e o envolve entre aspas duplas (`""`), tornando o arquivo perfeitamente legível para qualquer leitor CSV padrão.
 
 ## 🛠️ Tecnologias e Pré-requisitos
-- Python 3.8 ou superior.
+- Python 3.8+
+- `python-dotenv`
 
-## ⚙️ Instalação e Configuração (Ambiente Virtual)
+## ⚙️ Instalação e Configuração
 
-É uma boa prática isolar os pacotes do projeto usando um ambiente virtual.
-
-1. **Clone este repositório:**
+1. **Clone o repositório:**
    ```bash
    git clone https://github.com/SEU_USUARIO/fix-csv-delimiters.git
    cd fix-csv-delimiters
    ```
 
-2. **Crie o ambiente virtual:**
-   - No Windows:
+2. **Crie e ative o ambiente virtual:**
+   - **Windows:**
      ```bash
      python -m venv venv
-     ```
-   - No Linux/Mac:
-     ```bash
-     python3 -m venv venv
-     ```
-
-3. **Ative o ambiente virtual:**
-   - No Windows:
-     ```bash
      venv\Scripts\activate
      ```
-   - No Linux/Mac:
+   - **Linux / Mac:**
      ```bash
+     python3 -m venv venv
      source venv/bin/activate
      ```
 
-4. **Instale as dependências:**
+3. **Instale as dependências:**
    ```bash
    pip install -r requirements.txt
    ```
 
-5. **Configure as variáveis de ambiente:**
-   - Faça uma cópia do arquivo `.env.example` e renomeie para `.env`.
-   - Edite o `.env` colocando os caminhos corretos dos seus arquivos CSV de entrada e saída.
+4. **Configure as Variáveis de Ambiente:**
+   Copie o arquivo `.env.example` para `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+   Ajuste as variáveis no `.env` conforme a sua necessidade (por padrão ele já vem apontando para o arquivo de teste `sample_data.csv`).
 
 ## 🚀 Como Executar
 
-Com o ambiente virtual ativado e o `.env` configurado, basta rodar o script:
+Com o ambiente virtual ativado:
 
 ```bash
 python main.py
 ```
 
-O arquivo corrigido será gerado no caminho especificado na variável `CAMINHO_CORRIGIDO`.
+Você verá a confirmação do arquivo corrigido gerado no caminho configurado!
+
+## 🧪 Testando com o arquivo de exemplo
+
+O projeto já inclui o arquivo `sample_data.csv` com 3 linhas de teste contendo exatamente o caso real de ponto e vírgula inserido no texto de observações. Ao rodar a aplicação, o resultado corrigido será salvo em `sample_data_corrigido.csv`.
