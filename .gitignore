@@ -1,0 +1,12 @@
+# Ambiente Virtual
+venv/
+env/
+.env
+
+# Arquivos de dados (Não suba dados sensíveis no GitHub!)
+*.csv
+saude/
+
+# Arquivos gerados pelo Python
+__pycache__/
+*.pyc
